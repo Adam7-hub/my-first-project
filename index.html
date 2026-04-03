@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="welcome-screen" class="card visible">
+        <h1>Rock • Paper • Scissors</h1>
+        <p class="subtitle">Choose a mode to begin.</p>
+        <div class="button-group">
+          <button class="primary" data-mode="friend">Play with Friend</button>
+          <button class="primary" data-mode="computer">Play with Computer</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="card hidden" aria-live="polite">
+        <header class="game-header">
+          <h2 id="mode-title">Mode</h2>
+          <div class="hud">
+            <div class="timer-box">⏱ <span id="timer">5</span>s</div>
+            <div class="scoreboard">
+              <span id="left-label">Player 1</span>: <strong id="left-score">0</strong>
+              <span class="divider">|</span>
+              <span id="right-label">Player 2</span>: <strong id="right-score">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <p id="status-text" class="status-text">Make your move!</p>
+
+        <div class="arena">
+          <article class="hand-card" id="left-card">
+            <h3 id="left-title">Player 1</h3>
+            <div class="hand-display" id="left-hand">❔</div>
+            <p class="choice-label" id="left-choice-label">Waiting...</p>
+          </article>
+
+          <article class="hand-card" id="right-card">
+            <h3 id="right-title">Player 2</h3>
+            <div class="hand-display" id="right-hand">❔</div>
+            <p class="choice-label" id="right-choice-label">Waiting...</p>
+          </article>
+        </div>
+
+        <div class="control-panel">
+          <h3 id="prompt-title">Select your move</h3>
+          <div class="choices" id="choice-buttons" role="group" aria-label="Choose hand sign">
+            <button class="choice-btn" data-choice="rock">🪨 Rock</button>
+            <button class="choice-btn" data-choice="paper">📄 Paper</button>
+            <button class="choice-btn" data-choice="scissors">✂️ Scissors</button>
+          </div>
+          <div class="footer-actions">
+            <button id="next-round" class="secondary" disabled>Next Round</button>
+            <button id="restart-game" class="secondary">Restart</button>
+            <button id="back-home" class="secondary">Back to Home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
