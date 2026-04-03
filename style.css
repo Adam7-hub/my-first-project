@@ -1,0 +1,190 @@
+:root {
+  --bg: #0f172a;
+  --card: rgba(15, 23, 42, 0.8);
+  --accent: #38bdf8;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --win: #22c55e;
+  --lose: #ef4444;
+  --neutral: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, Segoe UI, Tahoma, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #1e293b, var(--bg) 60%);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app {
+  width: min(920px, 100%);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.button-group,
+.footer-actions,
+.choices {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease, background-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: linear-gradient(90deg, #0ea5e9, #2563eb);
+  color: #fff;
+}
+
+.secondary {
+  background: #334155;
+  color: #fff;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.hud {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.timer-box {
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.scoreboard {
+  color: var(--muted);
+}
+
+.divider {
+  margin: 0 8px;
+}
+
+.status-text {
+  text-align: center;
+  background: rgba(148, 163, 184, 0.12);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 44px;
+}
+
+.arena {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.hand-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+
+.hand-display {
+  font-size: clamp(2rem, 8vw, 4rem);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.choice-label {
+  color: var(--muted);
+}
+
+.hand-display.win {
+  color: var(--win);
+  transform: scale(1.22);
+}
+
+.hand-display.lose {
+  color: var(--lose);
+  transform: scale(0.84);
+}
+
+.hand-display.draw {
+  color: var(--neutral);
+  transform: scale(1.05);
+}
+
+.control-panel {
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding-top: 15px;
+}
+
+.choice-btn {
+  background: #1d4ed8;
+  color: #fff;
+  flex: 1;
+  min-width: 150px;
+}
+
+@media (max-width: 720px) {
+  .arena {
+    grid-template-columns: 1fr;
+  }
+}
